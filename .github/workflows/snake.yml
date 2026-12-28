@@ -1,33 +1,33 @@
-name: Generate Pac-Man
+name: Generate Contribution Snake
 
 on:
   schedule:
-    - cron: "0 */12 * * *"
+    - cron: "0 0 * * *"
   workflow_dispatch:
   push:
-    branches: [main]
+    branches:
+      - main
 
 permissions:
   contents: write
 
 jobs:
-  build:
+  generate:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Generate Pac-Man contribution graph
+      - name: Generate dark and light contribution snake SVGs
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/pacman.svg?color_snake=FFD700&color_dots=#00f5ff,#a78bfa,#ff6b6b,#00f5ff,#a78bfa&color_empty=#050016
-            dist/pacman-dark.svg?color_snake=FFD700&color_dots=#00f5ff,#a78bfa,#ff6b6b,#00f5ff,#a78bfa&color_empty=#050016
+            dist/github-contribution-grid-snake.svg
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark&color_snake=%23dc2626
 
-      - name: Push Pac-Man SVG to output branch
+      - name: Push snake SVGs to output branch
         uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
